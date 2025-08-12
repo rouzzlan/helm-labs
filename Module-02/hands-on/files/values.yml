@@ -1,0 +1,15 @@
+commonLabels:
+  mypostgres: "true"
+
+primary:
+  persistence:
+    enabled: false
+
+auth:
+  enablePostgresUser: true
+  postgresPassword: ""
+  username: "mypostgres"
+  password: "mypassword"
+
+backup:
+  enabled: true

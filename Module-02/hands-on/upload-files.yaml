@@ -1,0 +1,17 @@
+---
+- name: Copy all files to remote ansible controller
+  hosts: all
+  vars:
+    file_paths:
+      - { src_path: "files/values.yml", dest_path: "/home/user" }
+
+  tasks:
+    - name: upload required files
+      block:
+        - name: Upload needed files for hands-on on Rebrain
+          ansible.builtin.copy:
+            src: "{{ item.src_path }}"
+            dest: "{{ item.dest_path }}"
+            owner: user
+            group: user
+          loop: "{{ file_paths }}"
